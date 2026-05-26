@@ -1,0 +1,394 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syncopate:wght@700&display=swap');
+
+:root {
+    --bg-dark: #020205;
+    --neon-blue: #00e5ff;
+    --amber-warning: #ffb300;
+    --gargantua-orange: #ff5500;
+    --panel-border: rgba(0, 229, 255, 0.25);
+    --glass-bg: rgba(5, 8, 20, 0.75);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Background Maximalist Layers */
+.space-dust {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+        radial-gradient(rgba(0, 229, 255, 0.4), rgba(0,0,0,0) 4px, transparent 40px);
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+    z-index: -3;
+    opacity: 0.6;
+}
+
+.gargantua-lens {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90vw;
+    height: 90vw;
+    max-width: 1000px;
+    max-height: 1000px;
+    background: radial-gradient(circle, transparent 20%, rgba(255, 85, 0, 0.05) 40%, rgba(0, 229, 255, 0.03) 60%, transparent 70%);
+    filter: blur(40px);
+    z-index: -2;
+    pointer-events: none;
+    animation: pulseLens 12s infinite alternate linear;
+}
+
+@keyframes pulseLens {
+    0% { transform: translate(-50%, -50%) scale(0.9) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) scale(1.1) rotate(360deg); }
+}
+
+/* Floating Clogged Text Decor elements */
+.floating-decor {
+    position: absolute;
+    font-size: 0.75rem;
+    color: rgba(0, 229, 255, 0.35);
+    pointer-events: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.5;
+    z-index: -1;
+}
+
+.frame-tl { top: 15px; left: 15px; border-left: 2px solid var(--neon-blue); border-top: 2px solid var(--neon-blue); padding: 5px; }
+.frame-tr { top: 15px; right: 15px; border-right: 2px solid var(--neon-blue); border-top: 2px solid var(--neon-blue); padding: 5px; text-shadow: 0 0 5px var(--gargantua-orange); }
+.telemetry-left { top: 120px; left: 20px; text-align: left; }
+.telemetry-right { top: 120px; right: 20px; text-align: right; }
+
+@media(max-width: 768px) {
+    .telemetry-left, .telemetry-right { display: none; }
+}
+
+/* Overlay Launch Screen */
+.overlay-screen {
+    position: fixed;
+    inset: 0;
+    background: rgb(2, 2, 7);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.overlay-content h1 {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.7);
+}
+
+.overlay-content p {
+    font-size: 1rem;
+    color: var(--amber-warning);
+    margin-bottom: 2rem;
+}
+
+.overlay-content button, .docking-controls button, .game-overlay button {
+    background: transparent;
+    border: 2px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 12px 30px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+}
+
+.overlay-content button:hover, .docking-controls button:not(:disabled):hover, .game-overlay button:hover {
+    background: var(--neon-blue);
+    color: var(--bg-dark);
+    box-shadow: 0 0 25px var(--neon-blue);
+}
+
+/* Container Layout */
+.main-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px 40px;
+}
+
+.header-panel {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.main-title {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 8px;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.status-dashboard {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.status-badge {
+    padding: 6px 15px;
+    border: 1px solid currentColor;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.status-badge.locked { color: var(--amber-warning); background: rgba(255, 179, 0, 0.05); }
+.status-badge.unlocked { color: #00ff66; background: rgba(0, 255, 102, 0.1); text-shadow: 0 0 5px #00ff66; }
+
+/* Grid Layout for Panels */
+.interface-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+@media(max-width: 900px) {
+    .interface-grid { grid-template-columns: 1fr; }
+}
+
+/* Core Visual Panels */
+.core-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.panel-header {
+    border-bottom: 1px solid var(--panel-border);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--neon-blue);
+}
+
+.game-instruction {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    min-height: 50px;
+}
+
+/* Game 1: Flight Canvas Area */
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: #000207;
+    border: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+}
+
+#game1-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+}
+
+/* Game 2: Endurance Docking Area */
+.docking-wrapper {
+    width: 100%;
+    height: 300px;
+    background: #000207;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.docking-ring-outer {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    border: 4px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.target-bracket {
+    position: absolute;
+    top: -10px;
+    width: 24px;
+    height: 24px;
+    border: 3px solid #00ff66;
+    border-bottom: transparent;
+    border-left: transparent;
+    border-right: transparent;
+}
+
+#docking-ring-inner {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 6px double var(--neon-blue);
+    border-radius: 50%;
+}
+
+#docking-ring-inner::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    background: var(--amber-warning);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--amber-warning);
+}
+
+.docking-controls {
+    text-align: center;
+    width: 100%;
+}
+
+.score-display {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.docking-controls button:disabled {
+    border-color: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.2);
+    cursor: not-allowed;
+}
+
+/* Cryptographic Encryption / Hidden Card */
+.hidden-card-wrapper {
+    transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin-top: 20px;
+}
+
+.hidden-card-wrapper.secured {
+    opacity: 0.15;
+    filter: blur(4px) grayscale(1);
+    pointer-events: none;
+}
+
+.card-border-glow {
+    background: linear-gradient(135deg, var(--neon-blue), var(--gargantua-orange), var(--amber-warning));
+    padding: 3px;
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+}
+
+.appreciation-card {
+    background: #040814;
+    border-radius: 6px;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.card-header h2 {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.timestamp {
+    font-size: 0.8rem;
+    color: var(--amber-warning);
+    letter-spacing: 1px;
+}
+
+.card-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--panel-border), transparent);
+    margin: 25px 0;
+}
+
+.salutation {
+    text-align: left;
+    font-size: 1.2rem;
+    color: var(--neon-blue);
+    margin-bottom: 15px;
+}
+
+.letter-text {
+    text-align: left;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #e0e6ed;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+    white-space: pre-line;
+}
+
+.sign-off {
+    text-align: right;
+    font-size: 1.3rem;
+    color: var(--gargantua-orange);
+    font-weight: bold;
+}
+
+.card-footer {
+    margin-top: 30px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.2);
+}

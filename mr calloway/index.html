@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endurance Mission Control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="interstellar-theme" loop>
+        <source src="http://googleusercontent.com/file_content/0" type="audio/mpeg">
+    </audio>
+
+    <div id="launch-overlay" class="overlay-screen">
+        <div class="overlay-content">
+            <h1 class="glitch-text">DO NOT GO GENTLE INTO THAT GOOD NIGHT</h1>
+            <p>CRITICAL TELEMETRY LINK INITIALIZED. ENGINE BURN IMPENDING.</p>
+            <button id="launch-btn">INITIATE MISSION</button>
+        </div>
+    </div>
+
+    <div class="space-dust"></div>
+    <div class="gargantua-lens"></div>
+    
+    <div class="floating-decor frame-tl">[ COOPER_J. // PILOT ID: 4402 ]</div>
+    <div class="floating-decor frame-tr">STAY_ // STAY_ // STAY_</div>
+    <div class="floating-decor telemetry-left">
+        <p>APOLLO 13 TRANS-EARTH INJECTION: OK</p>
+        <p>VEGA SIGNAL RECIEVED: [CONTACT_1997]</p>
+        <p>GRAVITY ANOMALY: 0.441g</p>
+        <p>TARS CORRUPTION: 0.00%</p>
+    </div>
+    <div class="floating-decor telemetry-right">
+        <p>CASE: Cooper, this is no time for caution.</p>
+        <p>A13: "Houston, we've had a problem."</p>
+        <p>SIGNAL FREQ: 14.2 GHz</p>
+        <p>EVENT HORIZON DISTANCE: 12,000KM</p>
+    </div>
+
+    <main class="main-container">
+        <header class="header-panel">
+            <h1 class="main-title">THE ENDURANCE SYSTEM</h1>
+            <p class="subtitle">Complete both sequence operations to unlock the hidden encrypted transmission.</p>
+            <div class="status-dashboard">
+                <div id="status-g1" class="status-badge locked">MISSION 1: UNRESOLVED</div>
+                <div id="status-g2" class="status-badge locked">MISSION 2: LOCKED</div>
+            </div>
+        </header>
+
+        <section class="interface-grid">
+            
+            <div class="control-box core-panel" id="panel-game1">
+                <div class="panel-header"><h3>SYSTEM I: GARGANTUA FLIGHT ESCAPE</h3></div>
+                <p class="game-instruction">Tap / Click the screen to thrust upwards. Counteract Gargantua's heavy gravity well and survive the incoming orbital debris for 15 seconds.</p>
+                <div class="canvas-wrapper">
+                    <canvas id="game1-canvas"></canvas>
+                    <div id="game1-ui" class="game-overlay">
+                        <button id="start-game1-btn">ENGAGE THRUSTERS</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-box core-panel" id="panel-game2">
+                <div class="panel-header"><h3>SYSTEM II: ENDURANCE DOCKING ALIGNMENT</h3></div>
+                <p class="game-instruction">"It's necessary." Match the spinning inner node with the green alignment bracket. Press 'LOCK DOCKING' exactly when they intersect. Achieve 3 perfect alignments.</p>
+                <div class="docking-wrapper">
+                    <div class="docking-ring-outer">
+                        <div class="target-bracket"></div>
+                        <div id="docking-ring-inner"></div>
+                    </div>
+                    <div class="docking-controls">
+                        <div class="score-display">ALIGNMENTS: <span id="dock-score">0</span>/3</div>
+                        <button id="dock-btn" disabled>LOCK DOCKING</button>
+                        <button id="start-game2-btn">INITIATE SPIN SYNC</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="reward-section" class="hidden-card-wrapper secured">
+            <div class="card-border-glow">
+                <div class="appreciation-card">
+                    <div class="card-header">
+                        <h2>TRANSMISSION RECEIVED FROM THE GRID</h2>
+                        <span class="timestamp">TIME DILATION RECTIFIED // 1 Hour Here = 7 Years on Earth</span>
+                    </div>
+                    <hr class="card-divider">
+                    <div class="card-body">
+                        <p class="salutation">To Cooper,</p>
+                        
+                        <p class="letter-text">
+                            do not go gentle into that goodnight, rage, rage against the dying of the light.
+                        </p>
+                        
+                        <p class="sign-off">- professor brand</p>
+                    </div>
+                    <div class="card-footer">
+                        <p class="coordinates">COORDINATES: 34°05'09.8"N 118°14'35.3"W</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
